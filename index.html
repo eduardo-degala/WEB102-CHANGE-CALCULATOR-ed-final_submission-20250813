@@ -1,14 +1,129 @@
+ <!--NPM TEST PASS VERSION-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Change Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>Change Calculator</h1>
+
+  <label for="amount-due">How much is due for the sale?</label>
+    <div style="display: flex; align-items: center;">
+      <span>$</span>
+      <input id="amount-due" type="number" step=".01" min="0" onblur="roundDownToTwoDecimals(this)" placeholder="Amount Due">
+    </div>
+<br>
+<br>
+  <label for="amount-received">How much has the customer given you?</label>
+    <div style="display: flex; align-items: center;">
+      <span>$</span>
+      <input id="amount-received" type="number" step=".01" min="0" onblur="roundDownToTwoDecimals(this)" placeholder="Amount Received">
+    </div>
+<br>
+<br>
+  <button id="calculate-change" onclick="handleClickEvent()">Calculate Change</button>
+  <br>
+  <br>
+    <p id="output">Find Out If Change Is Due!</p>
+<br>
+      <p id="dollars-output">Dollars: $0</p>
+      <p id="quarters-output">Quarters: 0</p>
+      <p id="dimes-output">Dimes: 0</p>
+      <p id="nickels-output">Nickels: 0</p>
+      <p id="pennies-output">Pennies: 0</p>
+      
+  <script src="main.js" charset="utf-8"></script>
+
+</body>
+
+</html>
+<!-- END WEB102 CHANGE CALCULATOR (HTML) -->
+
+
+<!-- NPM TEST (REQUIREMENTS)
+ Running 15 tests using 1 worker
+  ✓  1 test/main.spec.js:29:3 › Server Setup › should load successfully (78ms)
+  ✓  2 test/main.spec.js:40:3 › HTML › should have an H1 with the text "Change Calculator" (180ms)
+  ✓  3 test/main.spec.js:45:3 › HTML › should have an input with id="amount-due" (58ms)
+  ✓  4 test/main.spec.js:49:3 › HTML › should have an input with id="amount-received" (54ms)
+  ✓  5 test/main.spec.js:53:3 › HTML › should have a button with id="calculate-change" (46ms)
+  ✓  6 test/main.spec.js:66:5 › HTML › should have a <p> tag with id="dollars-output" (47ms)
+  ✓  7 test/main.spec.js:66:5 › HTML › should have a <p> tag with id="quarters-output" (46ms)
+  ✓  8 test/main.spec.js:66:5 › HTML › should have a <p> tag with id="dimes-output" (47ms)
+  ✓  9 test/main.spec.js:66:5 › HTML › should have a <p> tag with id="nickels-output" (51ms)
+  ✓  10 test/main.spec.js:66:5 › HTML › should have a <p> tag with id="pennies-output" (48ms)
+  ✓  11 test/main.spec.js:72:3 › HTML › should allow typing into #amount-due (77ms)
+  ✓  12 test/main.spec.js:78:3 › HTML › should allow typing into #amount-received (51ms)
+  ✓  13 test/main.spec.js:84:3 › HTML › should trigger calculation when #calculate-change is clicked (89ms)
+  ✓  14 test/main.spec.js:121:5 › Integration › should display correct change for $20 received, $10.21 due (82ms)
+  ✓  15 test/main.spec.js:121:5 › Integration › should display correct change for $20 received, $13.34 due (80ms)
+
+  15 passed (1.9s)
+-->
+
+
+<!--FINAL HTML FOR BONUS
 
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Change Calculator</title>
-  </head>
-  <body>
-    <!-- Write your markup here -->
+<html lang="en">
 
-    <!-- Don't forget to add your <script> tag here -->
+<head>
+  <meta charset="utf-8">
+  <title>Change Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-  </body>
-</html>
+<body>
+
+  <h1>Change Calculator</h1>
+
+  <label for="amount-due">How much is due for the sale?</label>
+    <div style="display: flex; align-items: center;">
+      <span>$</span>
+      <input id="amount-due" type="number" step=".01" min="0" onblur="roundDownToTwoDecimals(this)" placeholder="Amount Due">
+    </div>
+<br>
+<br>
+  <label for="amount-received">How much has the customer given you?</label>
+    <div style="display: flex; align-items: center;">
+      <span>$</span>
+      <input id="amount-received" type="number" step=".01" min="0" onblur="roundDownToTwoDecimals(this)" placeholder="Amount Received">
+    </div>
+<br>
+<br>
+  <button id="calculate-change" onclick="handleClickEvent()">Calculate Change</button>
+  <br>
+  <br>
+    <p id="output">Find Out If Change Is Due!</p>
+<br>
+    <p>Total Dollars: $<span id="dollars-output">0</span></p>
+      <p>$100 Bill: <span id="100-output">0</span></p>
+      <p>$50 Bill: <span id="50-output">0</span></p>
+      <p>$20 Bill: <span id="20-output">0</span></p>
+      <p>$10 Bill: <span id="10-output">0</span></p>
+      <p>$5 Bill: <span id="5-output">0</span></p>
+      <p>$1 Bill: <span id="1-output">0</span></p>
+<br>
+    <p>Total Cents: $<span id="coins-output">0</span></p>
+      <p>Quarters: <span id="quarters-output">0</span></p>
+      <p>Dimes: <span id="dimes-output">0</span></p>
+      <p>Nickels: <span id="nickels-output">0</span></p>
+      <p>Pennies: <span id="pennies-output">0</span></p>
+    
+      <p id="dollars-output">Dollars</p>
+      <p id="quarters-output">Quarters</p>
+      <p id="dimes-output">Dimes</p>
+      <p id="nickels-output">Nickels</p>
+      <p id="pennies-output">Pennies</p>
+
+  <script src="main.js" charset="utf-8"></script>
+
+</body>
+
+</html> 
+-->
